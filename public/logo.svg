@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Definitions of Gradients and Filters -->
+  <defs>
+    <!-- Brushed Gold Gradients -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D78F"/>
+      <stop offset="25%" stop-color="#C5943A"/>
+      <stop offset="50%" stop-color="#FFEFA6"/>
+      <stop offset="75%" stop-color="#B3842E"/>
+      <stop offset="100%" stop-color="#8C661F"/>
+    </linearGradient>
+    
+    <linearGradient id="gold-light" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B3842E"/>
+      <stop offset="50%" stop-color="#FFEFA6"/>
+      <stop offset="100%" stop-color="#C5943A"/>
+    </linearGradient>
+
+    <!-- Chrome/Silver Gradients -->
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#CBD5E1"/>
+      <stop offset="40%" stop-color="#F1F5F9"/>
+      <stop offset="60%" stop-color="#94A3B8"/>
+      <stop offset="80%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    
+    <linearGradient id="silver-light" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="50%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Obsidian Medallion Background Gradient -->
+    <radialGradient id="slate-bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F212E"/>
+      <stop offset="70%" stop-color="#0E0F15"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </radialGradient>
+    
+    <!-- Outer Rim Metallic Gloss -->
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEFA6"/>
+      <stop offset="25%" stop-color="#A67C1E"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#C5943A"/>
+    </linearGradient>
+
+    <!-- Bevel & Shadow Filters -->
+    <filter id="luxury-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Medallion Base (Obsidian Slate with Gold Rim) -->
+  <g filter="url(#luxury-shadow)">
+    <!-- Outer Gold Rim -->
+    <circle cx="250" cy="250" r="220" fill="url(#rim-grad)" />
+    <!-- Inner Dark Groove -->
+    <circle cx="250" cy="250" r="214" fill="#050508" />
+    <!-- Main Medallion Body -->
+    <circle cx="250" cy="250" r="210" fill="url(#slate-bg)" />
+    <!-- Subtle Inner Slate Ring -->
+    <circle cx="250" cy="250" r="204" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="2" />
+  </g>
+
+  <!-- Central Crest (Crown & Letters RBT) -->
+  <g id="logo-crest">
+    <!-- CROWN (Rich Brushed Gold) -->
+    <g id="crown" filter="url(#luxury-shadow)">
+      <!-- Crown Base Band -->
+      <path d="M 180,205 C 220,210 280,210 320,205 L 320,195 C 280,200 220,200 180,195 Z" fill="url(#gold)" />
+      
+      <!-- Horizontal Support Bar -->
+      <path d="M 190,190 C 220,194 280,194 310,190 L 310,185 C 280,189 220,189 190,185 Z" fill="url(#gold)" />
+
+      <!-- Center Pillar and Diamond Head (Faceted Bevels) -->
+      <path d="M 243,150 L 243,185 L 257,185 L 257,150 Z" fill="url(#gold)" />
+      <path d="M 250,110 L 275,142 L 250,165 L 225,142 Z" fill="url(#gold)" />
+      <path d="M 250,110 L 250,165 L 225,142 Z" fill="url(#gold-light)" opacity="0.4" />
+      
+      <!-- Center Diamond Cutout (Dark background showing through) -->
+      <path d="M 250,130 L 258,142 L 250,154 L 242,142 Z" fill="#0E0F15" />
+
+      <!-- Left Spike (Faceted Diamond + Strut) -->
+      <path d="M 210,185 L 190,155 L 198,150 L 216,180 Z" fill="url(#gold)" />
+      <path d="M 185,135 L 202,152 L 185,168 L 168,152 Z" fill="url(#gold)" />
+      <path d="M 185,135 L 185,168 L 168,152 Z" fill="url(#gold-light)" opacity="0.4" />
+
+      <!-- Right Spike (Faceted Diamond + Strut) -->
+      <path d="M 290,185 L 310,155 L 302,150 L 284,180 Z" fill="url(#gold)" />
+      <path d="M 315,135 L 332,152 L 315,168 L 298,152 Z" fill="url(#gold)" />
+      <path d="M 315,135 L 315,168 L 298,152 Z" fill="url(#gold-light)" opacity="0.4" />
+
+      <!-- Decorative jewels on crown base -->
+      <circle cx="215" cy="200" r="3" fill="#FFFFFF" opacity="0.9" />
+      <circle cx="250" cy="200" r="3.5" fill="#FFFFFF" opacity="0.9" />
+      <circle cx="285" cy="200" r="3" fill="#FFFFFF" opacity="0.9" />
+    </g>
+
+    <!-- LETTERS "RBT" WITH ARROWS (Silver & Gold Metallic) -->
+    <g id="letters" filter="url(#luxury-shadow)">
+      <!-- Left Arrow (Silver/Chrome) -->
+      <path d="M 75,240 L 105,215 L 105,230 L 155,230 L 155,250 L 105,250 L 105,265 Z" fill="url(#silver)" />
+      
+      <!-- Letter "R" Stem, Loop, and Leg (Silver/Chrome - Geometric/Chamfered) -->
+      <path fill-rule="evenodd" d="M 155,230 L 220,230 L 245,255 L 245,275 L 220,300 L 245,350 L 215,350 L 195,305 L 180,305 L 180,350 L 155,350 Z M 180,250 L 215,250 L 225,260 L 225,270 L 215,280 L 180,280 Z" fill="url(#silver)" />
+
+      <!-- Letter "B" (Silver/Chrome - Geometric/Chamfered loops) -->
+      <path fill-rule="evenodd" d="M 230,230 L 285,230 L 310,255 L 310,280 L 290,290 L 310,300 L 310,325 L 285,350 L 230,350 Z M 255,250 L 280,250 L 290,260 L 290,270 L 280,275 L 255,275 Z M 255,305 L 280,305 L 290,315 L 290,320 L 280,330 L 255,330 Z" fill="url(#silver)" />
+
+      <!-- Letter "T" (Rich Gold - Chamfered Stem & Crossbar) -->
+      <!-- Vertical Stem -->
+      <path d="M 320,250 L 345,250 L 345,350 L 320,350 Z" fill="url(#gold)" />
+      <!-- Crossbar with Right Arrow -->
+      <path d="M 300,230 L 395,230 L 395,215 L 425,240 L 395,265 L 395,250 L 300,250 Z" fill="url(#gold)" />
+    </g>
+  </g>
+</svg>

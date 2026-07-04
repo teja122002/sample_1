@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RBT — Reach Build Trust. A startup crafting bold digital experiences that connect, create, and convert." />
+    <title>RBT — Reach Build Trust</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Global Persistent SVG Definitions (Preloader & Logos depend on these) -->
+    <svg id="global-svg-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+      <defs>
+        <!-- Brand Authentic Logo Gradients (High-Contrast Luxury Gold & Deep Navy Sapphire) -->
+        <linearGradient id="logo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6EEC9"/>
+          <stop offset="25%" stop-color="#D4AF37"/>
+          <stop offset="50%" stop-color="#FDF8E2"/>
+          <stop offset="75%" stop-color="#B08832"/>
+          <stop offset="100%" stop-color="#7A5813"/>
+        </linearGradient>
+        
+        <linearGradient id="logo-gold-light" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#B08832"/>
+          <stop offset="100%" stop-color="#FDF8E2"/>
+        </linearGradient>
+ 
+        <linearGradient id="logo-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E2E8F0"/>
+          <stop offset="50%" stop-color="#CBD5E1"/>
+          <stop offset="100%" stop-color="#94A3B8"/>
+        </linearGradient>
+        
+        <radialGradient id="logo-slate" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F8FAFC"/>
+          <stop offset="100%" stop-color="#E2E8F0"/>
+        </radialGradient>
+        
+        <linearGradient id="logo-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDF8E2"/>
+          <stop offset="100%" stop-color="#B08832"/>
+        </linearGradient>
+
+        <filter id="logo-shadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+        </filter>
+
+        <!-- Web UI Theme Gradients (Midnight Sapphire & Sterling Silver Theme) -->
+        <linearGradient id="g-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E0F2FE"/>
+          <stop offset="25%" stop-color="#7DD3FC"/>
+          <stop offset="50%" stop-color="#BAE6FD"/>
+          <stop offset="75%" stop-color="#0EA5E9"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+        
+        <linearGradient id="g-gold-light" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0EA5E9"/>
+          <stop offset="50%" stop-color="#F0F9FF"/>
+          <stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+
+        <linearGradient id="g-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="20%" stop-color="#CBD5E1"/>
+          <stop offset="40%" stop-color="#F1F5F9"/>
+          <stop offset="60%" stop-color="#94A3B8"/>
+          <stop offset="80%" stop-color="#E2E8F0"/>
+          <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+        
+        <radialGradient id="g-slate" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0B1528"/>
+          <stop offset="70%" stop-color="#050814"/>
+          <stop offset="100%" stop-color="#03050A"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <!-- Thin luxury gold reading progress indicator -->
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <div id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-logo">
+          <!-- Handcrafted Animated SVG Logo -->
+          <svg class="preloader-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="160" height="160" style="width: 160px; height: 160px; aspect-ratio: 1/1; overflow: visible;">
+            <g class="new-logo-group" filter="url(#logo-shadow)">
+              <!-- Bottom-Left Gold Swoosh -->
+              <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
+              
+              <!-- Top-Right Gold Swoosh -->
+              <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+
+              <!-- Letters -->
+              <!-- R -->
+              <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
+              <!-- B -->
+              <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
+              <!-- White Arrow overlaid on B's vertical stem -->
+              <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
+              <!-- T -->
+              <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
+              
+              <!-- Tagline -->
+              <text x="250" y="420" font-family="'Cinzel', serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#0f357c">REACH.BUILD.TRUST</text>
+              
+              <!-- Tagline Wedges -->
+              <polygon points="55,411 80,406 80,416" fill="#0f357c" />
+              <polygon points="445,411 420,406 420,416" fill="#0f357c" />
+            </g>
+          </svg>
+        </div>
+        <div class="preloader-bar"><div class="preloader-progress"></div></div>
+        <p class="preloader-tag">REACH · BUILD · TRUST</p>
+      </div>
+    </div>
+
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="custom-cursor" aria-hidden="true"><div class="cursor-dot"></div></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a href="#hero" class="nav-logo" aria-label="RBT Home">
+        <svg class="nav-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="42" height="42" style="width: 42px; height: 42px; aspect-ratio: 1/1; overflow: visible;">
+          <g class="new-logo-group">
+            <!-- Bottom-Left Gold Swoosh -->
+            <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
+            
+            <!-- Top-Right Gold Swoosh -->
+            <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+
+            <!-- Letters -->
+            <!-- R -->
+            <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
+            <!-- B -->
+            <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
+            <!-- White Arrow overlaid on B's vertical stem -->
+            <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
+            <!-- T -->
+            <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#pillars">Pillars</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Start a Project</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#about">About</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <main>
+      <section class="hero" id="hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow reveal-up">Digital Studio · Startup · 2026</p>
+          <h1 class="hero-title" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <span class="hero-line reveal-up" style="display: block; width: 100%; max-width: 480px;">
+              <!-- Floating Hero Logo Crest (Crown + Letters with Arrows) -->
+              <svg class="hero-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" style="width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 15px 30px rgba(15, 53, 124, 0.15));">
+                <g class="new-logo-group">
+                  <!-- Bottom-Left Gold Swoosh -->
+                  <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
+                  
+                  <!-- Top-Right Gold Swoosh -->
+                  <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+
+                  <!-- Letters -->
+                  <!-- R -->
+                  <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
+                  <!-- B -->
+                  <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
+                  <!-- White Arrow overlaid on B's vertical stem -->
+                  <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
+                  <!-- T -->
+                  <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
+                  
+                  <!-- Tagline -->
+                  <text x="250" y="420" font-family="'Cinzel', serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#0f357c">REACH.BUILD.TRUST</text>
+                  
+                  <!-- Tagline Wedges -->
+                  <polygon points="55,411 80,406 80,416" fill="#0f357c" />
+                  <polygon points="445,411 420,406 420,416" fill="#0f357c" />
+                </g>
+              </svg>
+            </span>
+          </h1>
+          <p class="hero-tagline reveal-up">
+            <span class="tag-word">REACH</span>
+            <span class="tag-dot">·</span>
+            <span class="tag-word">BUILD</span>
+            <span class="tag-dot">·</span>
+            <span class="tag-word">TRUST</span>
+          </p>
+          <p class="hero-desc reveal-up">
+            We craft <em>immersive</em> digital experiences that reach audiences, build lasting products, and earn the trust your brand deserves.
+          </p>
+          <div class="hero-actions reveal-up">
+            <a href="#contact" class="btn btn-primary">Let's Build Together</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <section class="marquee-section" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>Mobile &amp; web apps</span><span class="marquee-sep">•</span>
+            <span>UI/UX design</span><span class="marquee-sep">•</span>
+            <span>Cloud &amp; DevOps</span><span class="marquee-sep">•</span>
+            <span>Cybersecurity</span><span class="marquee-sep">•</span>
+            <span>Data analytics</span><span class="marquee-sep">•</span>
+            <span>AI automation</span><span class="marquee-sep">•</span>
+            <span>Custom software</span><span class="marquee-sep">•</span>
+            <span>SaaS products</span><span class="marquee-sep">•</span>
+            <span>Mobile &amp; web apps</span><span class="marquee-sep">•</span>
+            <span>UI/UX design</span><span class="marquee-sep">•</span>
+            <span>Cloud &amp; DevOps</span><span class="marquee-sep">•</span>
+            <span>Cybersecurity</span><span class="marquee-sep">•</span>
+            <span>Data analytics</span><span class="marquee-sep">•</span>
+            <span>AI automation</span><span class="marquee-sep">•</span>
+            <span>Custom software</span><span class="marquee-sep">•</span>
+            <span>SaaS products</span><span class="marquee-sep">•</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="container">
+          <div class="section-label reveal-up">Who We Are</div>
+          <div class="about-grid">
+            <div class="about-text">
+              <h2 class="section-title reveal-up">
+                A startup built on <em>ambition</em>, powered by <em>design</em>
+              </h2>
+              <p class="reveal-up">
+                RBT is a fresh force in digital creation — born from the belief that every brand deserves world-class design without the corporate overhead. We're just getting started, and that's our superpower: hungry, agile, and obsessed with making your vision impossible to ignore.
+              </p>
+              <p class="reveal-up">
+                From first sketch to final launch, we partner with founders and teams who refuse to blend in. Your story deserves to be told in three dimensions — visually, technically, and emotionally.
+              </p>
+            </div>
+            <div class="about-visual reveal-up">
+              <div class="about-card">
+                <div class="about-card-glow"></div>
+                <div class="about-stat">
+                  <span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span>
+                  <span class="stat-label">Client Focus</span>
+                </div>
+                <div class="about-stat">
+                  <span class="stat-num" data-count="24">0</span><span class="stat-suffix">/7</span>
+                  <span class="stat-label">Dedication</span>
+                </div>
+                <div class="about-stat">
+                  <span class="stat-num" data-count="3">0</span><span class="stat-suffix">D</span>
+                  <span class="stat-label">Experiences</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pillars" id="pillars">
+        <div class="container">
+          <div class="section-label reveal-up">Our Foundation</div>
+          <h2 class="section-title reveal-up">Three words. <em>One mission.</em></h2>
+          <div class="pillars-list">
+            <article class="pillar-row">
+              <div class="pillar-row-num">01</div>
+              <div class="pillar-row-body">
+                <div class="pillar-row-icon">
+                  <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/><path d="M24 10 L24 38 M10 24 L38 24" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="currentColor" opacity="0.25"/></svg>
+                </div>
+                <div class="pillar-row-content">
+                  <h3 class="pillar-row-title pillar-r">Reach</h3>
+                  <p>We amplify your voice across every touchpoint — cutting through noise with bold visuals, strategic positioning, and experiences that stop scrollers in their tracks.</p>
+                </div>
+              </div>
+              <div class="pillar-row-tag">Awareness · Visibility · Impact</div>
+            </article>
+            <article class="pillar-row">
+              <div class="pillar-row-num">02</div>
+              <div class="pillar-row-body">
+                <div class="pillar-row-icon">
+                  <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M15 14 V10 H33 V14" stroke="currentColor" stroke-width="1.5"/><path d="M18 28 L24 34 L30 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="pillar-row-content">
+                  <h3 class="pillar-row-title pillar-b">Build</h3>
+                  <p>Pixel-perfect design meets rock-solid engineering. We transform ideas into products that scale — websites, apps, and brand systems built to last and evolve with you.</p>
+                </div>
+              </div>
+              <div class="pillar-row-tag">Design · Engineering · Scale</div>
+            </article>
+            <article class="pillar-row">
+              <div class="pillar-row-num">03</div>
+              <div class="pillar-row-body">
+                <div class="pillar-row-icon">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M24 6 L42 15 V33 L24 42 L6 33 V15 Z" stroke="currentColor" stroke-width="1.5"/><path d="M24 21 L24 42 M24 21 L6 15 M24 21 L42 15" stroke="currentColor" stroke-width="1.5" opacity="0.4"/></svg>
+                </div>
+                <div class="pillar-row-content">
+                  <h3 class="pillar-row-title pillar-t">Trust</h3>
+                  <p>Transparency, reliability, and results you can measure. We don't just deliver projects — we earn partnerships that grow as your business does.</p>
+                </div>
+              </div>
+              <div class="pillar-row-tag">Transparency · Reliability · Results</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="services">
+        <div class="container-wide">
+          <div class="services-header reveal-up">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title services-title">Eight services. <em>One<br>obsession: shipping.</em></h2>
+          </div>
+          <div class="services-grid-new">
+            <article class="service-card-new bento-wide" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M20 6L34 13V27L20 34L6 27V13L20 6Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="service-badge badge-ai">AI CORE</span>
+              <h3>AI Automation &amp; Agents</h3>
+              <p>Automate workflows to save time and costs, with chatbots and voice agents that actually resolve things.</p>
+            </article>
+            <article class="service-card-new bento-tall" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M16 8h8v6l4 4v6l-4 4h-8l-4-4v-6l4-4V8Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 20v8M16 32h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="service-badge badge-ai">AI CORE</span>
+              <h3>AI in Chemistry &amp; Science</h3>
+              <p>Accelerate research workflows with AI-assisted molecular analysis, lab notebook automation, and data pipelines for pharma, biotech, and materials science.</p>
+            </article>
+            <article class="service-card-new" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M15 15h10v10H15z" stroke="currentColor" stroke-width="1.5" opacity="0.4"/></svg>
+              </div>
+              <span class="service-badge badge-ai">AI CORE</span>
+              <h3>Data Analytics</h3>
+              <p>Deliver data-driven business insights that turn raw events into decisions worth making.</p>
+            </article>
+            <article class="service-card-new bento-wide" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M8 14l8-6 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 26l8-6 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="service-badge badge-dev">DEVELOPMENT</span>
+              <h3>Custom Software</h3>
+              <p>Transform ideas into scalable digital products, built on architecture that won't need a rewrite at 10x.</p>
+            </article>
+            <article class="service-card-new" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M20 6L34 14V26L20 34L6 26V14L20 6Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 6v28M6 14l14 8 14-8" stroke="currentColor" stroke-width="1.5" opacity="0.5"/></svg>
+              </div>
+              <span class="service-badge badge-dev">DEVELOPMENT</span>
+              <h3>SaaS Products</h3>
+              <p>Build AI-powered business solutions, from first prototype to a product customers pay for.</p>
+            </article>
+            <article class="service-card-new bento-wide" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="22" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M13 30l-3 6M27 30l3 6M10 36h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="service-badge badge-dev">DEVELOPMENT</span>
+              <h3>Web &amp; Mobile Apps</h3>
+              <p>Create high-performance web &amp; mobile applications that feel fast on the first tap.</p>
+            </article>
+            <article class="service-card-new" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M10 10l8 8-2 12 10-6 10-14-26 0z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="22" r="2" fill="currentColor"/></svg>
+              </div>
+              <span class="service-badge badge-design">DESIGN</span>
+              <h3>UI/UX Design</h3>
+              <p>Design products users love, validated with real users before a line of code ships.</p>
+            </article>
+            <article class="service-card-new" data-tilt>
+              <div class="service-card-glow-reflection"></div>
+              <div class="service-card-icon">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M8 28l8-10 6 6 5-8 7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 14l4-4M36 10l-6 2 2-6 4 4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="service-badge badge-growth">GROWTH</span>
+              <h3>SEO &amp; Marketing</h3>
+              <p>Grow visibility and demand, measurably, with channels built for compounding returns.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="process">
+        <div class="container">
+          <div class="section-label reveal-up">How We Work</div>
+          <h2 class="section-title reveal-up">From idea to <em>growth</em>, on rails</h2>
+        </div>
+        <div class="process-wave-outer">
+          <svg class="process-wave-svg" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Background grid lines -->
+            <line x1="0" y1="130" x2="1400" y2="130" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <!-- Wave path (dim bg) -->
+            <path class="wave-track-bg" d="M 100,180 C 160,180 240,80 300,80 C 360,80 440,180 500,180 C 560,180 640,80 700,80 C 760,80 840,180 900,180 C 960,180 1040,80 1100,80 C 1160,80 1240,180 1300,180" stroke="rgba(30,80,140,0.35)" stroke-width="2" fill="none"/>
+            <!-- Wave path (lit) -->
+            <path class="wave-track" d="M 100,180 C 160,180 240,80 300,80 C 360,80 440,180 500,180 C 560,180 640,80 700,80 C 760,80 840,180 900,180 C 960,180 1040,80 1100,80 C 1160,80 1240,180 1300,180" stroke="#1e5c9e" stroke-width="2" fill="none"/>
+
+            <!-- IDEA  x=100 y=180 (trough) -->
+            <g class="wave-milestone" transform="translate(100,180)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="26" class="wave-label-text wave-label-below">IDEA</text>
+            </g>
+
+            <!-- WIREFRAME  x=300 y=80 (peak) -->
+            <g class="wave-milestone" transform="translate(300,80)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="-18" class="wave-label-text wave-label-above">WIREFRAME</text>
+            </g>
+
+            <!-- DESIGN  x=500 y=180 (trough) -->
+            <g class="wave-milestone" transform="translate(500,180)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="26" class="wave-label-text wave-label-below">DESIGN</text>
+            </g>
+
+            <!-- BUILD  x=700 y=80 (peak) -->
+            <g class="wave-milestone" transform="translate(700,80)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="-18" class="wave-label-text wave-label-above">BUILD</text>
+            </g>
+
+            <!-- TEST  x=900 y=180 (trough) -->
+            <g class="wave-milestone" transform="translate(900,180)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="26" class="wave-label-text wave-label-below">TEST</text>
+            </g>
+
+            <!-- DEPLOY  x=1100 y=80 (peak) -->
+            <g class="wave-milestone" transform="translate(1100,80)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="-18" class="wave-label-text wave-label-above">DEPLOY</text>
+            </g>
+
+            <!-- GROWTH  x=1300 y=180 (trough) -->
+            <g class="wave-milestone" transform="translate(1300,180)">
+              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
+              <circle r="3.5" fill="#c5943a"/>
+              <text y="26" class="wave-label-text wave-label-below">GROWTH</text>
+            </g>
+
+            <!-- Progress tracker dot -->
+            <circle class="wave-tracker" cx="300" cy="80" r="7" fill="#0d1f3c" stroke="#c5943a" stroke-width="2"/>
+            <circle class="wave-tracker-inner" cx="300" cy="80" r="3" fill="#c5943a"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section cta-banner">
+        <div class="container">
+          <div class="cta-inner reveal-up">
+            <h2>Ready to make something <span class="gradient-text">unforgettable</span>?</h2>
+            <p>Join the brands that chose to stand out. Your next chapter starts with a conversation.</p>
+            <a href="#contact" class="btn btn-primary btn-lg">Start Your Project</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-label reveal-up">Get In Touch</div>
+              <h2 class="section-title reveal-up">Let's reach, build & trust — <em>together</em></h2>
+              <p class="reveal-up">Tell us about your project. We respond within 24 hours — because great partnerships start with great first impressions.</p>
+              <div class="contact-details reveal-up">
+                <a href="mailto:hello@rbt.studio" class="contact-link">
+                  <span class="contact-link-label">Email</span>
+                  <span>hello@rbt.studio</span>
+                </a>
+                <div class="contact-link">
+                  <span class="contact-link-label">Location</span>
+                  <span>Remote · Worldwide</span>
+                </div>
+              </div>
+            </div>
+            <form class="contact-form reveal-up" id="contact-form">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="service">Service</label>
+                <select id="service" name="service">
+                  <option value="">Select a service</option>
+                  <option value="3d">3D Web Experiences</option>
+                  <option value="brand">Brand Identity</option>
+                  <option value="dev">Web & App Development</option>
+                  <option value="motion">Motion & Animation</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us about your vision..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+              <p class="form-success" id="form-success" hidden>Thank you! We'll be in touch soon.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo" aria-label="RBT Home">
+            <svg class="footer-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" style="width: 48px; height: 48px; aspect-ratio: 1/1; overflow: visible;">
+              <g class="new-logo-group">
+                <!-- Bottom-Left Gold Swoosh -->
+                <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
+                
+                <!-- Top-Right Gold Swoosh -->
+                <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+
+                <!-- Letters -->
+                <!-- R -->
+                <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
+                <!-- B -->
+                <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
+                <!-- White Arrow overlaid on B's vertical stem -->
+                <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
+                <!-- T -->
+                <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
+              </g>
+            </svg>
+          </a>
+          <p>REACH · BUILD · TRUST</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 RBT. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
