@@ -1,40 +1,29 @@
-# RBT Portfolio — Reach Build Trust
+# 🧪 LabNexus ELN - Electronic Lab Notebook
 
-A premium 3D animated portfolio website for **RBT**, a startup digital studio.
+A professional, full-stack Electronic Lab Notebook (ELN) web application for scientific researchers to document experiments, manage data, collaborate with team members, and generate reports.
 
-## Features
+## ✨ Features
 
-- **Interactive 3D hero** — Three.js scene with icosahedron, orbiting rings, particle field, and mouse parallax
-- **Cinematic animations** — GSAP scroll reveals, preloader, tilt cards, and counter animations
-- **Premium dark UI** — Glass navigation, gradient accents (cyan · violet · gold), and film grain overlay
-- **Full sections** — About, Pillars (Reach/Build/Trust), Services, Process, CTA, and Contact form
-- **Responsive** — Mobile menu and adaptive layouts
+- **User Authentication** - Register/Login with JWT tokens
+- **Experiment Management** - Create, Read, Update, Delete experiments
+- **Dashboard Analytics** - Statistics, charts, monthly activity
+- **Reports Generation** - Data visualization and summaries
+- **Light/Dark Mode** - Theme toggle with localStorage persistence
+- **Role-Based Access Control (RBAC)** - 4 roles with permissions
+- **Admin Management** - User CRUD, role assignment
+- **Experiment Sharing** - Share experiments with team members
+- **Audit Logging** - Track all security events
+- **Responsive Design** - Mobile, tablet, desktop
 
-## Quick Start
+## 🚀 Quick Start
 
+### Prerequisites
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173)
-
-## Build for Production
-
-```bash
-npm run build
-npm run preview
-```
-
-## Tech Stack
-
-- [Vite](https://vitejs.dev/)
-- [Three.js](https://threejs.org/)
-- [GSAP](https://gsap.com/)
-
-## Customize
-
-- **Contact email** — Update `hello@rbt.studio` in `index.html`
-- **Services / copy** — Edit section content in `index.html`
-- **Colors** — CSS variables in `src/style.css` (`:root`)
-- **3D scene** — `src/hero3d.js`
+git clone https://github.com/yourusername/labnexus-eln.git
+cd labnexus-eln

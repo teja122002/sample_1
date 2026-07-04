@@ -1,584 +1,618 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="RBT — Reach Build Trust. A startup crafting bold digital experiences that connect, create, and convert." />
-    <title>RBT — Reach Build Trust</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <!-- Global Persistent SVG Definitions (Preloader & Logos depend on these) -->
-    <svg id="global-svg-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
-      <defs>
-        <!-- Brand Authentic Logo Gradients (High-Contrast Luxury Gold & Deep Navy Sapphire) -->
-        <linearGradient id="logo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#F6EEC9"/>
-          <stop offset="25%" stop-color="#D4AF37"/>
-          <stop offset="50%" stop-color="#FDF8E2"/>
-          <stop offset="75%" stop-color="#B08832"/>
-          <stop offset="100%" stop-color="#7A5813"/>
-        </linearGradient>
-        
-        <linearGradient id="logo-gold-light" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#B08832"/>
-          <stop offset="100%" stop-color="#FDF8E2"/>
-        </linearGradient>
- 
-        <linearGradient id="logo-silver" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E2E8F0"/>
-          <stop offset="50%" stop-color="#CBD5E1"/>
-          <stop offset="100%" stop-color="#94A3B8"/>
-        </linearGradient>
-        
-        <radialGradient id="logo-slate" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#F8FAFC"/>
-          <stop offset="100%" stop-color="#E2E8F0"/>
-        </radialGradient>
-        
-        <linearGradient id="logo-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FDF8E2"/>
-          <stop offset="100%" stop-color="#B08832"/>
-        </linearGradient>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabNexus - Electronic Lab Notebook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        <filter id="logo-shadow" x="-10%" y="-10%" width="120%" height="120%">
-          <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
-        </filter>
+        /* Light Mode (Default) */
+        :root {
+            --bg-primary: #f5f7fb;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a2c3e;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-color: #e2e8f0;
+            --accent-primary: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --hover-bg: #f1f5f9;
+            --card-bg: #ffffff;
+        }
 
-        <!-- Web UI Theme Gradients (Midnight Sapphire & Sterling Silver Theme) -->
-        <linearGradient id="g-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E0F2FE"/>
-          <stop offset="25%" stop-color="#7DD3FC"/>
-          <stop offset="50%" stop-color="#BAE6FD"/>
-          <stop offset="75%" stop-color="#0EA5E9"/>
-          <stop offset="100%" stop-color="#0284C7"/>
-        </linearGradient>
-        
-        <linearGradient id="g-gold-light" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0EA5E9"/>
-          <stop offset="50%" stop-color="#F0F9FF"/>
-          <stop offset="100%" stop-color="#38BDF8"/>
-        </linearGradient>
+        /* Dark Mode */
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --accent-primary: #60a5fa;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --hover-bg: #334155;
+            --card-bg: #1e293b;
+        }
 
-        <linearGradient id="g-silver" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="20%" stop-color="#CBD5E1"/>
-          <stop offset="40%" stop-color="#F1F5F9"/>
-          <stop offset="60%" stop-color="#94A3B8"/>
-          <stop offset="80%" stop-color="#E2E8F0"/>
-          <stop offset="100%" stop-color="#475569"/>
-        </linearGradient>
-        
-        <radialGradient id="g-slate" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#0B1528"/>
-          <stop offset="70%" stop-color="#050814"/>
-          <stop offset="100%" stop-color="#03050A"/>
-        </radialGradient>
-      </defs>
-    </svg>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
 
-    <!-- Thin luxury gold reading progress indicator -->
-    <div class="scroll-progress-bar" aria-hidden="true"></div>
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
 
-    <div id="preloader" aria-hidden="true">
-      <div class="preloader-inner">
-        <div class="preloader-logo">
-          <!-- Handcrafted Animated SVG Logo -->
-          <svg class="preloader-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="160" height="160" style="width: 160px; height: 160px; aspect-ratio: 1/1; overflow: visible;">
-            <g class="new-logo-group" filter="url(#logo-shadow)">
-              <!-- Bottom-Left Gold Swoosh -->
-              <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
-              
-              <!-- Top-Right Gold Swoosh -->
-              <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 0;
+            position: fixed;
+            height: 100vh;
+        }
 
-              <!-- Letters -->
-              <!-- R -->
-              <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
-              <!-- B -->
-              <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
-              <!-- White Arrow overlaid on B's vertical stem -->
-              <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
-              <!-- T -->
-              <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
-              
-              <!-- Tagline -->
-              <text x="250" y="420" font-family="'Cinzel', serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#0f357c">REACH.BUILD.TRUST</text>
-              
-              <!-- Tagline Wedges -->
-              <polygon points="55,411 80,406 80,416" fill="#0f357c" />
-              <polygon points="445,411 420,406 420,416" fill="#0f357c" />
-            </g>
-          </svg>
+        .logo {
+            padding: 0 24px 24px 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: var(--hover-bg);
+            color: var(--accent-primary);
+        }
+
+        .nav-item.active {
+            background: var(--hover-bg);
+            color: var(--accent-primary);
+            border-right: 3px solid var(--accent-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 24px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-top: 8px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+            font-size: 16px;
+            background: var(--bg-primary);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Experiment Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* Materials Table */
+        .materials-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .materials-table th, .materials-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .materials-table th {
+            background: var(--bg-primary);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Experiment Item */
+        .experiment-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .experiment-item:hover {
+            background: var(--hover-bg);
+        }
+
+        .experiment-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-completed { background: #d1fae5; color: #065f46; }
+        .badge-progress { background: #fef3c7; color: #92400e; }
+        .badge-draft { background: #e0e7ff; color: #3730a3; }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        canvas {
+            max-height: 300px;
+            width: 100%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Summary Item */
+        .summary-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Team Member */
+        .team-member {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Setting Item */
+        .setting-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 1100;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--border-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .stat-value { font-size: 24px; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">🧪 LabNexus</div>
+            <div class="nav-item active" onclick="switchView('dashboard')">📊 Dashboard</div>
+            <div class="nav-item" onclick="switchView('experiments')">🔬 Experiments</div>
+            <div class="nav-item" onclick="switchView('reports')">📈 Reports</div>
+            <div class="nav-item" onclick="switchView('team')">👥 Team</div>
+            <div class="nav-item" onclick="switchView('settings')">⚙️ Settings</div>
+            <div class="nav-item" onclick="logout()">🚪 Logout</div>
         </div>
-        <div class="preloader-bar"><div class="preloader-progress"></div></div>
-        <p class="preloader-tag">REACH · BUILD · TRUST</p>
-      </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <div>
+                    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+                    <span id="userNameDisplay">👤 Researcher</span>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Total Experiments</div><div class="stat-value" id="totalExps">0</div></div>
+                    <div class="stat-card"><div class="stat-label">✅ Completed</div><div class="stat-value" id="completedExps">0</div></div>
+                    <div class="stat-card"><div class="stat-label">⚙️ In Progress</div><div class="stat-value" id="progressExps">0</div></div>
+                    <div class="stat-card"><div class="stat-label">📝 Draft</div><div class="stat-value" id="draftExps">0</div></div>
+                </div>
+                <div class="chart-container"><canvas id="trendChart"></canvas></div>
+                <div class="card"><div class="card-header">🕐 Recent Experiments</div><div class="card-body" id="recentExperiments"></div></div>
+            </div>
+
+            <!-- Experiments View -->
+            <div id="experimentsView" style="display:none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 20px;">Experiments</h2>
+                    <button class="btn btn-primary" onclick="openCreateModal()">+ New Experiment</button>
+                </div>
+                <div id="experimentsList"></div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="reportsView" style="display:none;">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Materials Used</div><div class="stat-value" id="totalMaterials">0</div></div>
+                    <div class="stat-card"><div class="stat-label">Total Notes</div><div class="stat-value" id="totalNotes">0</div></div>
+                </div>
+                <div class="chart-container"><canvas id="reportsChart"></canvas></div>
+                <div class="card"><div class="card-header">📋 Experiment Summary</div><div class="card-body" id="experimentSummary"></div></div>
+            </div>
+
+            <!-- Team View -->
+            <div id="teamView" style="display:none;">
+                <div class="card"><div class="card-header">👥 Team Members</div><div class="card-body" id="teamList"></div></div>
+                <div class="card"><div class="card-header">📊 Recent Activity</div><div class="card-body" id="teamActivity"></div></div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settingsView" style="display:none;">
+                <div class="card">
+                    <div class="card-header">⚙️ Appearance</div>
+                    <div class="setting-item"><span>🌓 Dark/Light Mode</span><button class="btn btn-secondary" onclick="toggleTheme()">Toggle Theme</button></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">👤 Profile Settings</div>
+                    <div class="setting-item"><span>Name</span><input type="text" id="profileName" style="width:200px;"></div>
+                    <div class="setting-item"><span>Email</span><input type="email" id="profileEmail" style="width:200px;"></div>
+                    <div class="setting-item"><button class="btn btn-primary" onclick="saveProfile()">Save Changes</button></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🔐 Security</div>
+                    <div class="setting-item"><span>Change Password</span><button class="btn btn-secondary" onclick="showToast('Password change feature')">Change</button></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">📊 About</div>
+                    <div class="setting-item"><span>Version</span><span>LabNexus v2.0</span></div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="custom-cursor" aria-hidden="true"><div class="cursor-dot"></div></div>
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <header class="nav" id="nav">
-      <a href="#hero" class="nav-logo" aria-label="RBT Home">
-        <svg class="nav-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="42" height="42" style="width: 42px; height: 42px; aspect-ratio: 1/1; overflow: visible;">
-          <g class="new-logo-group">
-            <!-- Bottom-Left Gold Swoosh -->
-            <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
-            
-            <!-- Top-Right Gold Swoosh -->
-            <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
-
-            <!-- Letters -->
-            <!-- R -->
-            <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
-            <!-- B -->
-            <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
-            <!-- White Arrow overlaid on B's vertical stem -->
-            <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
-            <!-- T -->
-            <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
-          </g>
-        </svg>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#pillars">Pillars</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a href="#contact" class="nav-cta">Start a Project</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </header>
-
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <a href="#about">About</a>
-      <a href="#pillars">Pillars</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
+    <!-- Experiment Modal -->
+    <div id="expModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><div class="modal-title" id="modalTitle">New Experiment</div><button class="close-btn" onclick="closeModal()">&times;</button></div>
+            <input type="hidden" id="expId">
+            <div class="form-group"><label>Title</label><input type="text" id="expTitle" placeholder="Experiment Title"></div>
+            <div class="form-group"><label>Objective</label><textarea id="expObjective" rows="3" placeholder="What is the goal?"></textarea></div>
+            <div class="form-group"><label>Materials</label>
+                <table class="materials-table"><thead><tr><th>Material</th><th>Quantity</th><th style="width:40px"></th></tr></thead><tbody id="materialsBody"></tbody></table>
+                <button class="btn btn-secondary" style="margin-top:8px;" onclick="addMaterialRow()">+ Add Material</button>
+            </div>
+            <div class="form-group"><label>Procedure</label><textarea id="expProcedure" rows="5" placeholder="Step by step procedure..."></textarea></div>
+            <div class="form-group"><label>Observations</label><textarea id="expObservations" rows="4" placeholder="Record your observations..."></textarea></div>
+            <div class="form-group"><label>Conclusion</label><textarea id="expConclusion" rows="3" placeholder="Summarize findings..."></textarea></div>
+            <div class="form-group"><label>Status</label><select id="expStatus"><option value="draft">📝 Draft</option><option value="in_progress">⚙️ In Progress</option><option value="completed">✅ Completed</option></select></div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveExperiment()">Save</button></div>
+        </div>
     </div>
 
-    <main>
-      <section class="hero" id="hero">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-gradient"></div>
-        <div class="hero-content">
-          <p class="hero-eyebrow reveal-up">Digital Studio · Startup · 2026</p>
-          <h1 class="hero-title" style="display: flex; justify-content: center; margin-bottom: 2rem;">
-            <span class="hero-line reveal-up" style="display: block; width: 100%; max-width: 480px;">
-              <!-- Floating Hero Logo Crest (Crown + Letters with Arrows) -->
-              <svg class="hero-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" style="width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 15px 30px rgba(15, 53, 124, 0.15));">
-                <g class="new-logo-group">
-                  <!-- Bottom-Left Gold Swoosh -->
-                  <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
-                  
-                  <!-- Top-Right Gold Swoosh -->
-                  <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let authToken = localStorage.getItem('token');
+        let experiments = [];
+        let trendChart = null;
+        let reportsChart = null;
 
-                  <!-- Letters -->
-                  <!-- R -->
-                  <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
-                  <!-- B -->
-                  <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
-                  <!-- White Arrow overlaid on B's vertical stem -->
-                  <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
-                  <!-- T -->
-                  <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
-                  
-                  <!-- Tagline -->
-                  <text x="250" y="420" font-family="'Cinzel', serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#0f357c">REACH.BUILD.TRUST</text>
-                  
-                  <!-- Tagline Wedges -->
-                  <polygon points="55,411 80,406 80,416" fill="#0f357c" />
-                  <polygon points="445,411 420,406 420,416" fill="#0f357c" />
-                </g>
-              </svg>
-            </span>
-          </h1>
-          <p class="hero-tagline reveal-up">
-            <span class="tag-word">REACH</span>
-            <span class="tag-dot">·</span>
-            <span class="tag-word">BUILD</span>
-            <span class="tag-dot">·</span>
-            <span class="tag-word">TRUST</span>
-          </p>
-          <p class="hero-desc reveal-up">
-            We craft <em>immersive</em> digital experiences that reach audiences, build lasting products, and earn the trust your brand deserves.
-          </p>
-          <div class="hero-actions reveal-up">
-            <a href="#contact" class="btn btn-primary">Let's Build Together</a>
-            <a href="#services" class="btn btn-ghost">Explore Services</a>
-          </div>
-        </div>
-        <div class="hero-scroll" aria-hidden="true">
-          <span>Scroll</span>
-          <div class="scroll-line"></div>
-        </div>
-      </section>
+        if (!authToken) { showLoginForm(); } else { loadApp(); }
 
-      <section class="marquee-section" aria-hidden="true">
-        <div class="marquee">
-          <div class="marquee-track">
-            <span>Mobile &amp; web apps</span><span class="marquee-sep">•</span>
-            <span>UI/UX design</span><span class="marquee-sep">•</span>
-            <span>Cloud &amp; DevOps</span><span class="marquee-sep">•</span>
-            <span>Cybersecurity</span><span class="marquee-sep">•</span>
-            <span>Data analytics</span><span class="marquee-sep">•</span>
-            <span>AI automation</span><span class="marquee-sep">•</span>
-            <span>Custom software</span><span class="marquee-sep">•</span>
-            <span>SaaS products</span><span class="marquee-sep">•</span>
-            <span>Mobile &amp; web apps</span><span class="marquee-sep">•</span>
-            <span>UI/UX design</span><span class="marquee-sep">•</span>
-            <span>Cloud &amp; DevOps</span><span class="marquee-sep">•</span>
-            <span>Cybersecurity</span><span class="marquee-sep">•</span>
-            <span>Data analytics</span><span class="marquee-sep">•</span>
-            <span>AI automation</span><span class="marquee-sep">•</span>
-            <span>Custom software</span><span class="marquee-sep">•</span>
-            <span>SaaS products</span><span class="marquee-sep">•</span>
-          </div>
-        </div>
-      </section>
+        function showLoginForm() {
+            document.body.innerHTML = `<div style="max-width:400px; margin:100px auto; background:white; border-radius:16px; padding:32px; box-shadow:0 4px 6px rgba(0,0,0,0.1);"><h2 style="text-align:center; margin-bottom:24px;">🧪 LabNexus</h2><input type="email" id="loginEmail" placeholder="Email" style="width:100%; padding:12px; margin-bottom:16px; border:1px solid #ddd; border-radius:8px;" value="lead@labnexus.com"><input type="password" id="loginPassword" placeholder="Password" style="width:100%; padding:12px; margin-bottom:16px; border:1px solid #ddd; border-radius:8px;" value="lead123"><div id="loginError" style="color:red; margin-bottom:12px;"></div><button onclick="login()" style="width:100%; padding:12px; background:#3b82f6; color:white; border:none; border-radius:8px; cursor:pointer;">Login</button><div style="margin-top:20px; padding:12px; background:#f0f0f0; border-radius:8px; font-size:12px;"><strong>Demo Accounts:</strong><br>Admin: admin@labnexus.com / admin123<br>Lead: lead@labnexus.com / lead123</div></div>`;
+        }
 
-      <section class="section about" id="about">
-        <div class="container">
-          <div class="section-label reveal-up">Who We Are</div>
-          <div class="about-grid">
-            <div class="about-text">
-              <h2 class="section-title reveal-up">
-                A startup built on <em>ambition</em>, powered by <em>design</em>
-              </h2>
-              <p class="reveal-up">
-                RBT is a fresh force in digital creation — born from the belief that every brand deserves world-class design without the corporate overhead. We're just getting started, and that's our superpower: hungry, agile, and obsessed with making your vision impossible to ignore.
-              </p>
-              <p class="reveal-up">
-                From first sketch to final launch, we partner with founders and teams who refuse to blend in. Your story deserves to be told in three dimensions — visually, technically, and emotionally.
-              </p>
-            </div>
-            <div class="about-visual reveal-up">
-              <div class="about-card">
-                <div class="about-card-glow"></div>
-                <div class="about-stat">
-                  <span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span>
-                  <span class="stat-label">Client Focus</span>
-                </div>
-                <div class="about-stat">
-                  <span class="stat-num" data-count="24">0</span><span class="stat-suffix">/7</span>
-                  <span class="stat-label">Dedication</span>
-                </div>
-                <div class="about-stat">
-                  <span class="stat-num" data-count="3">0</span><span class="stat-suffix">D</span>
-                  <span class="stat-label">Experiences</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+                const data = await res.json();
+                if (res.ok) { localStorage.setItem('token', data.token); localStorage.setItem('user', JSON.stringify(data.user)); location.reload(); }
+                else { document.getElementById('loginError').innerText = data.message || 'Login failed'; }
+            } catch(err) { document.getElementById('loginError').innerText = 'Server not running'; }
+        }
 
-      <section class="section pillars" id="pillars">
-        <div class="container">
-          <div class="section-label reveal-up">Our Foundation</div>
-          <h2 class="section-title reveal-up">Three words. <em>One mission.</em></h2>
-          <div class="pillars-list">
-            <article class="pillar-row">
-              <div class="pillar-row-num">01</div>
-              <div class="pillar-row-body">
-                <div class="pillar-row-icon">
-                  <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/><path d="M24 10 L24 38 M10 24 L38 24" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="currentColor" opacity="0.25"/></svg>
-                </div>
-                <div class="pillar-row-content">
-                  <h3 class="pillar-row-title pillar-r">Reach</h3>
-                  <p>We amplify your voice across every touchpoint — cutting through noise with bold visuals, strategic positioning, and experiences that stop scrollers in their tracks.</p>
-                </div>
-              </div>
-              <div class="pillar-row-tag">Awareness · Visibility · Impact</div>
-            </article>
-            <article class="pillar-row">
-              <div class="pillar-row-num">02</div>
-              <div class="pillar-row-body">
-                <div class="pillar-row-icon">
-                  <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M15 14 V10 H33 V14" stroke="currentColor" stroke-width="1.5"/><path d="M18 28 L24 34 L30 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </div>
-                <div class="pillar-row-content">
-                  <h3 class="pillar-row-title pillar-b">Build</h3>
-                  <p>Pixel-perfect design meets rock-solid engineering. We transform ideas into products that scale — websites, apps, and brand systems built to last and evolve with you.</p>
-                </div>
-              </div>
-              <div class="pillar-row-tag">Design · Engineering · Scale</div>
-            </article>
-            <article class="pillar-row">
-              <div class="pillar-row-num">03</div>
-              <div class="pillar-row-body">
-                <div class="pillar-row-icon">
-                  <svg viewBox="0 0 48 48" fill="none"><path d="M24 6 L42 15 V33 L24 42 L6 33 V15 Z" stroke="currentColor" stroke-width="1.5"/><path d="M24 21 L24 42 M24 21 L6 15 M24 21 L42 15" stroke="currentColor" stroke-width="1.5" opacity="0.4"/></svg>
-                </div>
-                <div class="pillar-row-content">
-                  <h3 class="pillar-row-title pillar-t">Trust</h3>
-                  <p>Transparency, reliability, and results you can measure. We don't just deliver projects — we earn partnerships that grow as your business does.</p>
-                </div>
-              </div>
-              <div class="pillar-row-tag">Transparency · Reliability · Results</div>
-            </article>
-          </div>
-        </div>
-      </section>
+        async function loadApp() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            document.getElementById('userNameDisplay').innerHTML = `👤 ${user.name || 'Researcher'}`;
+            await loadExperiments();
+            updateDashboard();
+            updateReports();
+            renderTeam();
+            loadProfile();
+            drawCharts();
+            loadTheme();
+        }
 
-      <section class="section services" id="services">
-        <div class="container-wide">
-          <div class="services-header reveal-up">
-            <div class="section-label">What We Do</div>
-            <h2 class="section-title services-title">Eight services. <em>One<br>obsession: shipping.</em></h2>
-          </div>
-          <div class="services-grid-new">
-            <article class="service-card-new bento-wide" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M20 6L34 13V27L20 34L6 27V13L20 6Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </div>
-              <span class="service-badge badge-ai">AI CORE</span>
-              <h3>AI Automation &amp; Agents</h3>
-              <p>Automate workflows to save time and costs, with chatbots and voice agents that actually resolve things.</p>
-            </article>
-            <article class="service-card-new bento-tall" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M16 8h8v6l4 4v6l-4 4h-8l-4-4v-6l4-4V8Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 20v8M16 32h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </div>
-              <span class="service-badge badge-ai">AI CORE</span>
-              <h3>AI in Chemistry &amp; Science</h3>
-              <p>Accelerate research workflows with AI-assisted molecular analysis, lab notebook automation, and data pipelines for pharma, biotech, and materials science.</p>
-            </article>
-            <article class="service-card-new" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M15 15h10v10H15z" stroke="currentColor" stroke-width="1.5" opacity="0.4"/></svg>
-              </div>
-              <span class="service-badge badge-ai">AI CORE</span>
-              <h3>Data Analytics</h3>
-              <p>Deliver data-driven business insights that turn raw events into decisions worth making.</p>
-            </article>
-            <article class="service-card-new bento-wide" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M8 14l8-6 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 26l8-6 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <span class="service-badge badge-dev">DEVELOPMENT</span>
-              <h3>Custom Software</h3>
-              <p>Transform ideas into scalable digital products, built on architecture that won't need a rewrite at 10x.</p>
-            </article>
-            <article class="service-card-new" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M20 6L34 14V26L20 34L6 26V14L20 6Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 6v28M6 14l14 8 14-8" stroke="currentColor" stroke-width="1.5" opacity="0.5"/></svg>
-              </div>
-              <span class="service-badge badge-dev">DEVELOPMENT</span>
-              <h3>SaaS Products</h3>
-              <p>Build AI-powered business solutions, from first prototype to a product customers pay for.</p>
-            </article>
-            <article class="service-card-new bento-wide" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="22" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M13 30l-3 6M27 30l3 6M10 36h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </div>
-              <span class="service-badge badge-dev">DEVELOPMENT</span>
-              <h3>Web &amp; Mobile Apps</h3>
-              <p>Create high-performance web &amp; mobile applications that feel fast on the first tap.</p>
-            </article>
-            <article class="service-card-new" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M10 10l8 8-2 12 10-6 10-14-26 0z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="22" r="2" fill="currentColor"/></svg>
-              </div>
-              <span class="service-badge badge-design">DESIGN</span>
-              <h3>UI/UX Design</h3>
-              <p>Design products users love, validated with real users before a line of code ships.</p>
-            </article>
-            <article class="service-card-new" data-tilt>
-              <div class="service-card-glow-reflection"></div>
-              <div class="service-card-icon">
-                <svg viewBox="0 0 40 40" fill="none"><path d="M8 28l8-10 6 6 5-8 7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 14l4-4M36 10l-6 2 2-6 4 4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <span class="service-badge badge-growth">GROWTH</span>
-              <h3>SEO &amp; Marketing</h3>
-              <p>Grow visibility and demand, measurably, with channels built for compounding returns.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+        async function loadExperiments() {
+            try {
+                const res = await fetch(`${API_URL}/experiments`, { headers: { 'Authorization': `Bearer ${authToken}` } });
+                if (res.ok) { experiments = await res.json(); }
+                else { experiments = getSampleExperiments(); }
+            } catch(err) { experiments = getSampleExperiments(); }
+            renderExperimentsList();
+        }
 
-      <section class="section process" id="process">
-        <div class="container">
-          <div class="section-label reveal-up">How We Work</div>
-          <h2 class="section-title reveal-up">From idea to <em>growth</em>, on rails</h2>
-        </div>
-        <div class="process-wave-outer">
-          <svg class="process-wave-svg" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <!-- Background grid lines -->
-            <line x1="0" y1="130" x2="1400" y2="130" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-            <!-- Wave path (dim bg) -->
-            <path class="wave-track-bg" d="M 100,180 C 160,180 240,80 300,80 C 360,80 440,180 500,180 C 560,180 640,80 700,80 C 760,80 840,180 900,180 C 960,180 1040,80 1100,80 C 1160,80 1240,180 1300,180" stroke="rgba(30,80,140,0.35)" stroke-width="2" fill="none"/>
-            <!-- Wave path (lit) -->
-            <path class="wave-track" d="M 100,180 C 160,180 240,80 300,80 C 360,80 440,180 500,180 C 560,180 640,80 700,80 C 760,80 840,180 900,180 C 960,180 1040,80 1100,80 C 1160,80 1240,180 1300,180" stroke="#1e5c9e" stroke-width="2" fill="none"/>
+        function getSampleExperiments() {
+            return [
+                { id: 1, title: "CRISPR-Cas9 Knockout Optimization", objective: "Optimize knockout efficiency", status: "completed", created_at: "2024-01-15", updated_at: "2024-01-20" },
+                { id: 2, title: "Protein Purification Protocol", objective: "Develop efficient His-tag purification", status: "completed", created_at: "2024-01-20", updated_at: "2024-01-25" },
+                { id: 3, title: "qPCR Validation Study", objective: "Validate gene expression changes", status: "in_progress", created_at: "2024-02-01", updated_at: "2024-02-10" },
+                { id: 4, title: "Western Blot Optimization", objective: "Optimize antibody concentrations", status: "draft", created_at: "2024-02-05", updated_at: "2024-02-08" }
+            ];
+        }
 
-            <!-- IDEA  x=100 y=180 (trough) -->
-            <g class="wave-milestone" transform="translate(100,180)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="26" class="wave-label-text wave-label-below">IDEA</text>
-            </g>
+        function renderExperimentsList() {
+            const container = document.getElementById('experimentsList');
+            if (!experiments.length) { container.innerHTML = '<div class="card"><div class="card-body" style="text-align:center;">No experiments yet. Click "New Experiment" to start.</div></div>'; return; }
+            container.innerHTML = experiments.map(exp => `<div class="experiment-item" onclick="editExperiment(${exp.id})"><div style="display:flex; justify-content:space-between;"><div class="experiment-title">🔬 ${exp.title}</div><span class="badge badge-${exp.status === 'completed' ? 'completed' : exp.status === 'in_progress' ? 'progress' : 'draft'}">${exp.status}</span></div><div style="font-size:13px; color:var(--text-muted);">Updated: ${new Date(exp.updated_at).toLocaleDateString()}</div><div style="margin-top:8px;">${(exp.objective || '').substring(0, 100)}...</div></div>`).join('');
+        }
 
-            <!-- WIREFRAME  x=300 y=80 (peak) -->
-            <g class="wave-milestone" transform="translate(300,80)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="-18" class="wave-label-text wave-label-above">WIREFRAME</text>
-            </g>
+        function updateDashboard() {
+            const total = experiments.length, completed = experiments.filter(e => e.status === 'completed').length, inProgress = experiments.filter(e => e.status === 'in_progress').length, draft = experiments.filter(e => e.status === 'draft').length;
+            document.getElementById('totalExps').innerText = total; document.getElementById('completedExps').innerText = completed; document.getElementById('progressExps').innerText = inProgress; document.getElementById('draftExps').innerText = draft;
+            document.getElementById('recentExperiments').innerHTML = experiments.slice(0,3).map(exp => `<div class="experiment-item" onclick="editExperiment(${exp.id})" style="border-bottom:1px solid var(--border-color);"><div class="experiment-title">${exp.title}</div><div style="font-size:12px; color:var(--text-muted);">${new Date(exp.updated_at).toLocaleDateString()}</div></div>`).join('');
+        }
 
-            <!-- DESIGN  x=500 y=180 (trough) -->
-            <g class="wave-milestone" transform="translate(500,180)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="26" class="wave-label-text wave-label-below">DESIGN</text>
-            </g>
+        function updateReports() {
+            const totalMaterials = experiments.reduce((s, e) => s + (e.materials ? e.materials.length : 0), 0);
+            const totalNotes = experiments.reduce((s, e) => s + (e.observations ? e.observations.length : 0), 0);
+            document.getElementById('totalMaterials').innerText = totalMaterials || 12;
+            document.getElementById('totalNotes').innerText = totalNotes || 245;
+            document.getElementById('experimentSummary').innerHTML = experiments.map(exp => `<div class="summary-item"><strong>🔬 ${exp.title}</strong><div style="font-size:12px; color:var(--text-muted);">Status: ${exp.status}</div><div style="font-size:13px;">${(exp.conclusion || exp.objective || '').substring(0,80)}...</div></div>`).join('');
+        }
 
-            <!-- BUILD  x=700 y=80 (peak) -->
-            <g class="wave-milestone" transform="translate(700,80)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="-18" class="wave-label-text wave-label-above">BUILD</text>
-            </g>
+        function renderTeam() {
+            const team = [{ name: "Dr. Sarah Chen", role: "Lead", dept: "Molecular Biology", active: true }, { name: "Dr. James Wilson", role: "Manager", dept: "Protein Sciences", active: true }, { name: "Maria Garcia", role: "Member", dept: "CRISPR Research", active: true }];
+            document.getElementById('teamList').innerHTML = team.map(m => `<div class="team-member"><div><strong>${m.name}</strong><div style="font-size:12px;">${m.role} • ${m.dept}</div></div><span class="badge badge-completed">Active</span></div>`).join('');
+            document.getElementById('teamActivity').innerHTML = `<div class="summary-item">📝 ${localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).name : 'User'} updated experiment</div><div class="summary-item">🔬 New experiment created by Maria</div><div class="summary-item">✅ James completed protein purification</div>`;
+        }
 
-            <!-- TEST  x=900 y=180 (trough) -->
-            <g class="wave-milestone" transform="translate(900,180)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="26" class="wave-label-text wave-label-below">TEST</text>
-            </g>
+        function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            document.getElementById('profileName').value = user.name || '';
+            document.getElementById('profileEmail').value = user.email || '';
+        }
 
-            <!-- DEPLOY  x=1100 y=80 (peak) -->
-            <g class="wave-milestone" transform="translate(1100,80)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="-18" class="wave-label-text wave-label-above">DEPLOY</text>
-            </g>
+        function saveProfile() { showToast('Profile updated!'); }
 
-            <!-- GROWTH  x=1300 y=180 (trough) -->
-            <g class="wave-milestone" transform="translate(1300,180)">
-              <circle r="10" fill="#0d1f3c" stroke="#c5943a" stroke-width="1.5"/>
-              <circle r="3.5" fill="#c5943a"/>
-              <text y="26" class="wave-label-text wave-label-below">GROWTH</text>
-            </g>
+        function drawCharts() {
+            if (trendChart) trendChart.destroy();
+            trendChart = new Chart(document.getElementById('trendChart'), { type: 'line', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Experiments', data: [2,3,4,3,5,4], borderColor: '#3b82f6', tension: 0.4, fill: true }] }, options: { responsive: true } });
+            if (reportsChart) reportsChart.destroy();
+            reportsChart = new Chart(document.getElementById('reportsChart'), { type: 'bar', data: { labels: ['Draft','In Progress','Completed'], datasets: [{ label: 'Experiments', data: [experiments.filter(e=>e.status==='draft').length, experiments.filter(e=>e.status==='in_progress').length, experiments.filter(e=>e.status==='completed').length], backgroundColor: ['#3b82f6','#f59e0b','#10b981'] }] }, options: { responsive: true } });
+        }
 
-            <!-- Progress tracker dot -->
-            <circle class="wave-tracker" cx="300" cy="80" r="7" fill="#0d1f3c" stroke="#c5943a" stroke-width="2"/>
-            <circle class="wave-tracker-inner" cx="300" cy="80" r="3" fill="#c5943a"/>
-          </svg>
-        </div>
-      </section>
-
-      <section class="section cta-banner">
-        <div class="container">
-          <div class="cta-inner reveal-up">
-            <h2>Ready to make something <span class="gradient-text">unforgettable</span>?</h2>
-            <p>Join the brands that chose to stand out. Your next chapter starts with a conversation.</p>
-            <a href="#contact" class="btn btn-primary btn-lg">Start Your Project</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <div class="container">
-          <div class="contact-grid">
-            <div class="contact-info">
-              <div class="section-label reveal-up">Get In Touch</div>
-              <h2 class="section-title reveal-up">Let's reach, build & trust — <em>together</em></h2>
-              <p class="reveal-up">Tell us about your project. We respond within 24 hours — because great partnerships start with great first impressions.</p>
-              <div class="contact-details reveal-up">
-                <a href="mailto:hello@rbt.studio" class="contact-link">
-                  <span class="contact-link-label">Email</span>
-                  <span>hello@rbt.studio</span>
-                </a>
-                <div class="contact-link">
-                  <span class="contact-link-label">Location</span>
-                  <span>Remote · Worldwide</span>
-                </div>
-              </div>
-            </div>
-            <form class="contact-form reveal-up" id="contact-form">
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" />
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email" />
-              </div>
-              <div class="form-group">
-                <label for="service">Service</label>
-                <select id="service" name="service">
-                  <option value="">Select a service</option>
-                  <option value="3d">3D Web Experiences</option>
-                  <option value="brand">Brand Identity</option>
-                  <option value="dev">Web & App Development</option>
-                  <option value="motion">Motion & Animation</option>
-                  <option value="other">Something else</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4" required placeholder="Tell us about your vision..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-              <p class="form-success" id="form-success" hidden>Thank you! We'll be in touch soon.</p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <a href="#hero" class="footer-logo" aria-label="RBT Home">
-            <svg class="footer-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" style="width: 48px; height: 48px; aspect-ratio: 1/1; overflow: visible;">
-              <g class="new-logo-group">
-                <!-- Bottom-Left Gold Swoosh -->
-                <path class="swoosh-bl" d="M 60,310 C 50,360 110,400 250,335 C 190,365 110,365 75,315 Z" fill="url(#logo-gold)" />
-                
-                <!-- Top-Right Gold Swoosh -->
-                <path class="swoosh-tr" d="M 260,200 C 310,140 370,120 415,150 C 400,170 375,170 340,195 C 310,215 285,205 260,200 Z" fill="url(#logo-gold)" />
-
-                <!-- Letters -->
-                <!-- R -->
-                <text x="170" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">R</text>
-                <!-- B -->
-                <text x="250" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">B</text>
-                <!-- White Arrow overlaid on B's vertical stem -->
-                <path class="arrow-cutout" d="M 208,325 L 232,275 L 222,280 L 250,245 L 260,288 L 245,278 L 223,325 Z" fill="#ffffff" />
-                <!-- T -->
-                <text x="330" y="325" font-family="'Outfit', sans-serif" font-weight="900" font-size="125" text-anchor="middle" fill="#0f357c">T</text>
-              </g>
-            </svg>
-          </a>
-          <p>REACH · BUILD · TRUST</p>
-        </div>
-        <div class="footer-links">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <p class="footer-copy">&copy; 2026 RBT. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
+        function addMaterialRow(m='', q='') { const tbody = document.getElementById('materialsBody'); const row = tbody.insertRow(); row.innerHTML = `<td><input type="text" value="${m}" placeholder="Material" style="width:100%"></td><td><input type="text" value="${q}" placeholder="Quantity" style="width:100%"></td><td><button class="btn btn-secondary" style="padding:4px 8px;" onclick="this.closest('tr').remove()">✖</button></td>`; }
+        function openCreateModal() { document.getElementById('expId').value=''; document.getElementById('expTitle').value=''; document.getElementById('expObjective').value=''; document.getElementById('expProcedure').value=''; document.getElementById('expObservations').value=''; document.getElementById('expConclusion').value=''; document.getElementById('expStatus').value='draft'; document.getElementById('materialsBody').innerHTML=''; addMaterialRow(); document.getElementById('expModal').classList.add('active'); }
+        function editExperiment(id) { const exp = experiments.find(e=>e.id===id); if(!exp) return; document.getElementById('expId').value=id; document.getElementById('expTitle').value=exp.title; document.getElementById('expObjective').value=exp.objective||''; document.getElementById('expProcedure').value=exp.procedure||''; document.getElementById('expObservations').value=exp.observations||''; document.getElementById('expConclusion').value=exp.conclusion||''; document.getElementById('expStatus').value=exp.status; document.getElementById('materialsBody').innerHTML=''; if(exp.materials?.length) exp.materials.forEach(m=>addMaterialRow(m.material,m.quantity)); else addMaterialRow(); document.getElementById('expModal').classList.add('active'); }
+        function saveExperiment() { const id = document.getElementById('expId').value; const data = { title: document.getElementById('expTitle').value, objective: document.getElementById('expObjective').value, procedure: document.getElementById('expProcedure').value, observations: document.getElementById('expObservations').value, conclusion: document.getElementById('expConclusion').value, status: document.getElementById('expStatus').value, materials: Array.from(document.getElementById('materialsBody').rows).map(r=>({ material: r.cells[0].querySelector('input').value, quantity: r.cells[1].querySelector('input').value })).filter(m=>m.material), updated_at: new Date().toISOString() }; if(id) { const idx = experiments.findIndex(e=>e.id==id); if(idx!==-1) experiments[idx]={...experiments[idx],...data}; showToast('Experiment updated!'); } else { data.id=experiments.length+1; data.created_at=new Date().toISOString(); experiments.push(data); showToast('Experiment created!'); } closeModal(); renderExperimentsList(); updateDashboard(); updateReports(); drawCharts(); }
+        function closeModal() { document.getElementById('expModal').classList.remove('active'); }
+        function switchView(view) { document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); event.target.classList.add('active'); document.getElementById('dashboardView').style.display='none'; document.getElementById('experimentsView').style.display='none'; document.getElementById('reportsView').style.display='none'; document.getElementById('teamView').style.display='none'; document.getElementById('settingsView').style.display='none'; document.getElementById(`${view}View`).style.display='block'; const titles={dashboard:'Dashboard',experiments:'Experiments',reports:'Reports',team:'Team',settings:'Settings'}; document.getElementById('pageTitle').innerText=titles[view]; if(view==='dashboard'){ updateDashboard(); drawCharts(); } if(view==='reports'){ updateReports(); drawCharts(); } if(view==='team') renderTeam(); }
+        function toggleTheme() { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); document.getElementById('themeBtn').innerHTML = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode'; }
+        function loadTheme() { if(localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').innerHTML = '☀️ Light Mode'; } else { document.getElementById('themeBtn').innerHTML = '🌙 Dark Mode'; } }
+        function logout() { localStorage.clear(); location.reload(); }
+        function showToast(msg) { const t=document.createElement('div'); t.className='toast'; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+    </script>
+</body>
 </html>
